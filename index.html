@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hudaif Ubaid — Data Analyst</title>
+<meta name="claude:search" content="A dark portfolio website for a data analyst with glowing orange accents. Visitors see an orbiting tech-stack hero, an about card with a rotating dot globe, services, animated skill bars with a tools grid, filterable project dashboards, a contact form and footer. Also called a developer-style portfolio, resume site or personal website template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sharp, modern, tech-confident
+   IDEA: a control room — dark console with orange signal lights
+   PICTURE: glowing orbit rings with tool chips circling a live dashboard core
+   COLOUR/TYPE: near-black, charcoal panels, signal orange; Sora + Inter, Great Vibes signature
+   LAYOUT: nav, hero split, about+info, services, skills+tools, projects, why me, contact, footer */
+:root{color-scheme:dark;--bg:#0a0b0d;--p1:#121418;--p2:#181b20;--ln:#24282f;--tx:#e9eaec;--mu:#9095a0;--or:#ff7a1a;--or2:#ffb067}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:auto;padding:0 max(5vw,18px)}
+.sec{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--ln)}
+.ey{display:flex;align-items:center;gap:10px;color:var(--or);font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.ey::after{content:"";width:34px;height:2px;background:var(--or)}
+.ctr{text-align:center}.ctr .ey{justify-content:center}.ctr .ey::after{display:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 24px;border-radius:99px;font:600 14px Inter;border:1.5px solid var(--ln);background:none;color:var(--tx);cursor:pointer;transition:.3s}
+.btn:hover{border-color:var(--or);color:var(--or)}
+.btn.o{background:linear-gradient(90deg,var(--or),#ff9a3d);border-color:transparent;color:#111;box-shadow:0 8px 30px -8px rgba(255,122,26,.6)}
+.btn.o:hover{color:#111;transform:translateY(-2px);box-shadow:0 12px 34px -6px rgba(255,122,26,.8)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.pan{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:14px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:40;background:rgba(10,11,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:26px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:38px;height:38px;border-radius:10px;background:var(--or);display:grid;place-items:center;font:800 15px Sora;font-style:normal;color:#111;flex:none;transition:transform .4s}
+.logo:hover i{transform:rotate(-8deg) scale(1.06)}
+.lt{line-height:1.15}.lt b{display:block;font:800 17px Sora;color:var(--tx)}.lt small{font:600 10px Inter;letter-spacing:.14em;color:var(--or)}
+.nl{display:flex;gap:24px}
+.nl a{font:500 13px Inter;color:var(--mu);padding:8px 0;position:relative;transition:color .3s}
+.nl a:hover,.nl a.on{color:var(--or)}
+.nl a.on::after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--or)}
+nav .btn{min-height:40px;padding:0 18px;border-color:var(--or);color:var(--or)}
+@media(max-width:860px){.nl{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Hudaif Ubaid, AI Data Analyst, home"><i>HU</i><span class="lt"><b>Hudaif Ubaid</b><small>AI DATA ANALYST</small></span></a>
+  <div class="nl" id="nl"><a href="#top" class="on">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#ai">AI</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="#contact">Let's talk</a>
+</div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 75% 45%,rgba(255,122,26,.16),transparent 70%),linear-gradient(90deg,transparent 49.5%,rgba(255,255,255,.025) 50%,transparent 50.5%) 0 0/80px 80px;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;position:relative}
+.hero h1{font-size:clamp(44px,6.2vw,76px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--or);display:block}
+.aib{display:inline-flex;align-items:center;gap:8px;margin:-2px 0 14px;padding:6px 14px;border-radius:99px;font:600 12px Inter;color:var(--or2);border:1px solid rgba(255,122,26,.45);background:linear-gradient(90deg,rgba(255,122,26,.14),rgba(255,122,26,.02));position:relative;overflow:hidden}
+.aib i{font-style:normal;color:var(--or);animation:tw 2.4s ease-in-out infinite}
+.aib::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,176,103,.35),transparent 70%);transform:translateX(-120%);animation:sh 3.5s 1.5s infinite}
+@keyframes tw{50%{transform:scale(1.35) rotate(20deg)}}@keyframes sh{40%,100%{transform:translateX(120%)}}
+.typ{font:500 clamp(20px,2.4vw,26px) Sora;margin:16px 0 14px;min-height:1.4em}
+.typ b{font-weight:500;border-right:2px solid var(--or);padding-right:4px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{border-color:transparent}}
+.hero p{color:var(--mu);max-width:48ch;margin:0 0 28px}
+.hb{display:flex;gap:14px;flex-wrap:wrap}
+.av{display:flex;align-items:center;gap:10px;margin:26px 0 20px;font-size:13px;color:var(--mu)}
+.av i{width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 10px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.soc{display:flex;gap:10px}
+.soc a{width:42px;height:42px;border-radius:10px;border:1px solid var(--ln);display:grid;place-items:center;transition:.3s}
+.soc a:hover{border-color:var(--or);transform:translateY(-3px)}
+.soc svg{width:18px;height:18px}
+.orb{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,122,26,.25)}
+.r1{inset:4%;border-color:rgba(255,122,26,.18)}
+.r2{inset:15%;border:2px solid transparent;border-top-color:var(--or);border-right-color:rgba(255,122,26,.4);animation:spin 9s linear infinite;filter:drop-shadow(0 0 10px var(--or))}
+.r3{inset:24%;border-style:dashed;animation:spin 30s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 40% 30%,#22262d,#0f1114);border:1px solid var(--ln);box-shadow:0 0 80px -10px rgba(255,122,26,.45),inset 0 0 40px rgba(255,122,26,.08);display:grid;place-items:center;overflow:hidden}
+.core svg{width:78%;height:78%}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;background:rgba(24,27,32,.9);border:1px solid var(--ln);font:600 13px Inter;box-shadow:0 10px 30px -10px #000;animation:fl 5s ease-in-out infinite;white-space:nowrap}
+.chip i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:800 10px Sora;font-style:normal;color:#111}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orb{max-width:400px}.chip{font-size:11px;padding:7px 10px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div class="rv">
+    <div class="ey">Hello, I'm</div><div class="aib"><i>✦</i>AI-powered analytics</div>
+    <h1>Hudaif <span>Ubaid</span></h1>
+    <div class="typ"><b id="ty">AI &amp; Data Analyst</b></div>
+    <p>AI &amp; Data Analyst with 2+ years in data analysis, MIS reporting and business intelligence. I build KPI dashboards, automate reporting and use SQL, Python, Power BI, Advanced Excel and AI tools to turn business data into actionable insights. Based in Dubai.</p>
+    <div class="hb"><a class="btn o" href="#contact">Hire me →</a><a class="btn" href="#projects">View my work</a></div>
+    <div class="av"><i></i>Available for Data Analyst roles in the UAE</div>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/hudaif-ubaid-57912a224" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.1M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+      <a href="https://github.com/HUDAIFUBAID" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+      <a href="mailto:hudaifubaid952@gmail.com" aria-label="Email hudaifubaid952@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+    </div>
+  </div>
+  <div class="orb rv" id="orb">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="core"><svg id="cd" viewBox="0 0 200 200" aria-label="Animated dashboard chart"></svg></div>
+  </div>
+</div></header>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.ab p{color:var(--mu);margin:16px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.stats div{padding:16px 12px;font-size:12px;color:var(--mu)}
+.stats b{display:block;font:800 28px Sora;color:var(--or)}
+.info{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr);gap:16px;align-items:center}
+.info ul{list-style:none;margin:0;padding:20px;display:grid;gap:14px;font-size:14px}
+.info li{display:flex;gap:12px;align-items:center}
+.info li svg{width:18px;height:18px;flex:none;color:var(--or)}
+.info li span{color:var(--mu);width:5.5em;flex:none}
+.globe{aspect-ratio:1;position:relative}.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.sig{font:40px "Great Vibes",cursive;color:var(--or);margin-top:14px}
+@media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:minmax(0,1fr)}.globe{max-width:240px;margin:auto;width:100%}}
+</style>
+<section class="sec" id="about"><div class="wrap ab">
+  <div class="rv">
+    <div class="ey">About me</div>
+    <h2>Turning data into decisions that matter</h2>
+    <p>I'm a Computer Science graduate with 2+ years in data analysis. At Rento, I analysed a 300+ unit property portfolio across listings, leads, occupancy, pricing and collections, helped cut average vacancy by about 10 days and lifted lead-to-contract conversion by about 10%. I automate the boring parts, and I use AI tools to work faster while checking every output against the source data.</p>
+    <div class="stats"><div class="pan"><b><span data-n="2">0</span>+</b>Years experience</div><div class="pan"><b><span data-n="10">0</span>K+</b>Records managed</div><div class="pan"><b><span data-n="9">0</span></b>Projects built</div><div class="pan"><b>~<span data-n="8">0</span>h</b>Saved weekly</div></div>
+    <a class="btn" href="Hudaif_Ubaid_CV.pdf" target="_blank" rel="noopener">Download resume ↓</a>
+  </div>
+  <div class="rv">
+    <div class="info pan">
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Name</span>Hudaif Ubaid</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email</span>hudaifubaid952@gmail.com</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Location</span>Dubai, UAE</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Status</span>Open to work</li>
+      </ul>
+      <div class="globe"><canvas id="gl" aria-label="Rotating dot globe with Dubai highlighted"></canvas></div>
+    </div>
+    <div class="sig">Hudaif Ubaid</div>
+  </div>
+</div></section>
+
+<style>
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin-top:40px}
+.sc{padding:26px 22px;position:relative;overflow:hidden;transition:transform .4s,border-color .4s}
+.sc::before{content:"";position:absolute;inset:-1px;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(255,122,26,.18),transparent 60%);opacity:0;transition:opacity .4s}
+.sc:hover{transform:translateY(-6px);border-color:rgba(255,122,26,.5)}.sc:hover::before{opacity:1}
+.sc svg{width:46px;height:46px;color:var(--or);margin-bottom:18px;position:relative}
+.sc h3{font-size:17px;margin-bottom:8px;position:relative}.sc p{color:var(--mu);font-size:13.5px;margin:0 0 16px;position:relative}
+.sc a{color:var(--or);font:600 12px Inter;letter-spacing:.06em;position:relative}
+@media(max-width:960px){.sv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="services"><div class="wrap">
+  <div class="ctr rv"><div class="ey">What I do</div><h2>My services</h2></div>
+  <div class="sv" id="sv"></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.br{margin-top:24px;display:grid;gap:16px}
+.br .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}.br .t b{color:var(--mu);font-weight:500}
+.bar{height:5px;background:var(--ln);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));border-radius:9px;box-shadow:0 0 12px var(--or);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tl{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--mu);transition:.35s}
+.tl:hover{transform:translateY(-5px) scale(1.04);border-color:var(--or);color:var(--tx)}
+.tl i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:800 12px Sora;font-style:normal;color:#111}
+@media(max-width:900px){.sk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="sec" id="skills"><div class="wrap sk">
+  <div class="rv"><div class="ey">My expertise</div><h2>Skills &amp; technologies</h2><div class="br" id="br"></div></div>
+  <div class="tg rv" id="tg"></div>
+</div></section>
+
+<style>
+#ai{background:radial-gradient(700px 360px at 50% 0%,rgba(255,122,26,.12),transparent 70%)}
+.aig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.aic{padding:24px;position:relative;overflow:hidden}
+.aic::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 70%,var(--or),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rt 5s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rt{to{--a:360deg}}
+.aic .ic{width:44px;height:44px;border-radius:12px;background:rgba(255,122,26,.12);display:grid;place-items:center;color:var(--or);margin-bottom:16px}
+.aic svg{width:24px;height:24px}
+.aic h3{font-size:17px;margin-bottom:8px}.aic p{color:var(--mu);font-size:13.5px;margin:0}
+.aic small{display:block;margin-top:12px;color:var(--or2);font-size:12px;font-weight:600}
+.term{margin-top:28px;padding:18px 20px;font:13px/1.7 ui-monospace,Menlo,monospace;color:var(--mu);overflow-x:auto}
+.term b{color:var(--or)}.term .cur{display:inline-block;width:8px;height:15px;background:var(--or);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@media(max-width:960px){.aig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.aig{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="ai"><div class="wrap">
+  <div class="ctr rv"><div class="ey">AI + data</div><h2>How I use AI in analytics</h2><p style="color:var(--mu);max-width:60ch;margin:12px auto 0">UAE companies are moving fast on AI. I use it to work faster, and I always check the output against the source data.</p></div>
+  <div class="aig">
+    <div class="aic pan rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Text-to-SQL AI assistant</h3><p>Built an app where anyone asks Dubai property questions in plain English; Gemini writes the SQL and a safety layer checks it.</p><small>83% on a 30-question test</small></div>
+    <div class="aic pan rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-5 4 3 8-8M15 7h5v5"/></svg></div><h3>Churn prediction (ML)</h3><p>LightGBM model with SHAP explanations finds 84% of churners in the riskiest 20% of bank customers.</p><small>ROC-AUC 0.905</small></div>
+    <div class="aic pan rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="7" r="2"/><circle cx="16" cy="17" r="3"/><circle cx="6" cy="18" r="2"/></svg></div><h3>ML segmentation</h3><p>K-means clustering for 54 UAE retail stores and 6 bank customer segments, with forecasting.</p><small>Retail and banking projects</small></div>
+    <div class="aic pan rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5L6.5 16M12 11.5l5.5 4.5"/></svg></div><h3>Agentic AI workflows</h3><p>Claude agents with MCP connectors and browser automation, running multi-step workflows with human approval, plus Copilot, ChatGPT and Gemini for SQL and Python drafting.</p><small>Prompt engineering · AI agents</small></div>
+  </div>
+  <div class="term pan rv" aria-label="Example from the Ask Dubai Real Estate AI assistant"><span id="tm"></span><span class="cur"></span></div>
+</div></section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:36px}
+.tl2{position:relative;padding-left:28px;display:grid;gap:22px}
+.tl2::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--or),var(--ln));transform-origin:top;transform:scaleY(0);transition:transform 1.6s ease}
+.tl2.in::before{transform:scaleY(1)}
+.job{padding:22px;position:relative}
+.job::before{content:"";position:absolute;left:-27px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,122,26,.2);animation:pu2 2.4s infinite}
+@keyframes pu2{50%{box-shadow:0 0 0 8px rgba(255,122,26,.05)}}
+.job h3{font-size:18px}.job .m{color:var(--or);font-size:13px;font-weight:600;margin:4px 0 10px}
+.job ul{margin:0;padding-left:18px;color:var(--mu);font-size:14px;display:grid;gap:6px}
+.ed{display:grid;gap:16px;align-content:start}
+.ed .pan{padding:20px;display:flex;gap:14px;align-items:flex-start}
+.ed svg{width:24px;height:24px;color:var(--or);flex:none;margin-top:2px}
+.ed h4{margin:0 0 2px;font:600 15px Sora}.ed p{margin:0;color:var(--mu);font-size:13px}
+.ed h3{font-size:16px;margin-top:6px}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="experience"><div class="wrap">
+  <div class="rv"><div class="ey">My journey</div><h2>Experience &amp; education</h2></div>
+  <div class="ex">
+    <div class="tl2 rv">
+      <div class="job pan"><h3>Data Analyst · Rento</h3><div class="m">Jul 2024 – Sep 2026 · Bangalore, India</div><ul>
+        <li>Analysed performance data across a 300+ unit property portfolio: listings, leads, occupancy, rental rates, renewals and collections.</li>
+        <li>Supported rental pricing analysis using nightly rates, seasonality, occupancy, ADR, RevPAR and competitor listings, helping reduce average vacancy by about 10 days.</li>
+        <li>Analysed the lead funnel from enquiry to viewing, booking and contract, finding drop-off points and helping improve lead-to-contract conversion by about 10%.</li>
+        <li>Used advanced SQL (joins, CTEs, window functions), Python (Pandas) and Excel to extract, clean and validate 10,000+ property, guest, tenant and customer records.</li>
+        <li>Built Power BI dashboards for occupancy, pricing, revenue and collections, and automated MIS reporting with Power Query and Power Automate, saving about 8 hours a week (2 days down to half a day).</li>
+        <li>Used ChatGPT, Claude, Microsoft Copilot and Gemini for analysis, SQL/Python drafting and reporting, validating outputs before sharing with managers.</li></ul></div>
+      <div class="job pan"><h3>Data Analytics Intern · GeeksforGeeks</h3><div class="m">Jan 2024 – Mar 2024 · Bangalore, India</div><ul>
+        <li>Analysed website engagement data for 500+ articles using SQL and Excel to guide the content team.</li>
+        <li>Built Power BI dashboards tracking course enrolments, user growth and platform activity.</li>
+        <li>Cleaned and transformed 50,000+ user and course records with Python (Pandas).</li>
+        <li>Analysed traffic sources and marketing performance with Google Analytics.</li></ul></div>
+    </div>
+    <div class="ed rv">
+      <h3>Education</h3>
+      <div class="pan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><div><h4>B.Tech, Computer Science &amp; Engineering</h4><p>SRM University · Chennai, India · 2024</p></div></div>
+      <h3>Certifications</h3>
+      <div class="pan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><div><h4>Data Analysis with Python</h4><p>IBM Developer Skills Network · 2025</p></div></div>
+      <div class="pan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><div><h4>Data Science</h4><p>IBM Developer Skills Network · 2025</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.ft{display:flex;gap:8px;flex-wrap:wrap}
+.ft button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--ln);background:none;color:var(--mu);font:600 13px Inter;cursor:pointer;transition:.3s}
+.ft button.on{background:var(--or);border-color:var(--or);color:#111}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{overflow:hidden;transition:transform .4s,border-color .4s;animation:pin .6s backwards}
+@keyframes pin{from{opacity:0;transform:translateY(20px)}}
+.pc:hover{transform:translateY(-6px);border-color:rgba(255,122,26,.5)}
+.pc .th{aspect-ratio:16/10;background:#0e1013;border-bottom:1px solid var(--ln);overflow:hidden}
+.pc .th svg{width:100%;height:100%;display:block;transition:transform .8s}.pc:hover .th svg{transform:scale(1.05)}
+.pc .bd{padding:18px}
+.pc h3{font-size:17px;display:flex;justify-content:space-between;gap:10px}
+.pc h3 a{color:var(--or);font-size:18px}
+.pc p{color:var(--mu);font-size:13.5px;margin:8px 0 12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:11.5px;padding:3px 10px;border-radius:6px;background:var(--p2);border:1px solid var(--ln)}
+.pl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.pl a{font:600 12.5px Inter;padding:8px 14px;border-radius:99px;border:1px solid var(--ln);transition:.3s}.pl a:hover{border-color:var(--or);color:var(--or)}
+.pl .pv{font:600 12.5px Inter;padding:8px 14px;border-radius:99px;border:1px dashed var(--ln);color:var(--mu)}
+.pl .lv{border-color:rgba(255,122,26,.5);color:var(--or);display:inline-flex;align-items:center;gap:7px}.pl .lv i{width:7px;height:7px;border-radius:50%;background:#2ecc71;animation:pu 2s infinite}
+.pc{display:flex;flex-direction:column}.pc .bd{display:flex;flex-direction:column;flex:1}.pc .pl{margin-top:auto;padding-top:14px}
+.nt{font-size:12px;color:var(--mu);margin-top:16px}
+@media(max-width:960px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="projects"><div class="wrap">
+  <div class="ph rv"><div><div class="ey">Featured projects</div><h2>Some of my recent work</h2></div><div class="ft" id="ft"></div></div>
+  <div class="pg" id="pg"></div>
+  
+</div></section>
+
+<style>
+.wy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.wy>div{padding:26px}
+.wy h3{font-size:18px;margin:14px 0 8px}.wy p{color:var(--mu);margin:0;font-size:14px}
+.wy b{font:800 15px Sora;color:#111;background:var(--or);width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
+@media(max-width:960px){.wy{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wy{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="why"><div class="wrap">
+  <div class="ctr rv"><div class="ey">Why work with me</div><h2>What I bring to your team</h2></div>
+  <div class="wy">
+    <div class="pan rv"><b>✓</b><h3>Accuracy first</h3><p>Every number is checked against its source before it reaches a report.</p></div>
+    <div class="pan rv"><b>⚡</b><h3>Automation mindset</h3><p>I automated MIS reporting at Rento with Power Automate, saving about 8 hours a week.</p></div>
+    <div class="pan rv"><b>◎</b><h3>Clear storytelling</h3><p>I explain findings in plain language and work closely with operations, sales and IT teams.</p></div>
+    <div class="pan rv"><b>⌂</b><h3>UAE-ready</h3><p>Based in Dubai, available to join now, with hands-on UAE retail data across 54 stores.</p></div>
+  </div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.8fr);gap:22px;align-items:start}
+.ct p{color:var(--mu)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form .full{grid-column:1/-1}
+input,select,textarea{width:100%;background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:13px 14px;color:var(--tx);font:16px Inter;transition:border-color .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--or);outline:none;box-shadow:0 0 0 3px rgba(255,122,26,.15)}
+textarea{min-height:110px;resize:vertical}
+#ok{grid-column:1/-1;color:#2ecc71;font-size:14px;min-height:1.2em;margin:0}
+.cl{padding:20px;display:grid;gap:18px}
+.cl div{display:flex;gap:12px;font-size:13px;color:var(--mu)}.cl b{display:block;color:var(--tx);font-weight:500}
+.cl svg{width:20px;height:20px;color:var(--or);flex:none;margin-top:2px}
+@media(max-width:960px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="contact"><div class="wrap ct">
+  <div class="rv"><div class="ey">Get in touch</div><h2>Let's turn your data into decisions</h2><p>Have a role, a project or a dataset that needs answers? I usually reply within 24 hours.</p></div>
+  <form class="rv" id="fm"><input placeholder="Your name" required aria-label="Your name"><input type="email" placeholder="Your email" required aria-label="Your email">
+    <select aria-label="Enquiry type"><option>Job opportunity</option><option>Freelance project</option><option>Dashboard / report</option><option>Just saying hi</option></select>
+    <select aria-label="Timeline"><option>Timeline: ASAP</option><option>Within a month</option><option>Flexible</option></select>
+    <textarea class="full" placeholder="Tell me about your data or the role…" aria-label="Message"></textarea>
+    <button class="btn o" type="submit" style="justify-self:start">Send message →</button><p id="ok" role="status"></p></form>
+  <div class="cl pan rv">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email<b>hudaifubaid952@gmail.com</b></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.1M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn<b><a href="https://www.linkedin.com/in/hudaif-ubaid-57912a224" target="_blank" rel="noopener">hudaif-ubaid</a></b></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub<b><a href="https://github.com/HUDAIFUBAID" target="_blank" rel="noopener">HUDAIFUBAID</a></b></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Location<b>Dubai, UAE</b></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Local time<b id="clk">—</b></span></div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--ln);padding:34px 0 20px;font-size:13px;color:var(--mu)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
+footer h4{color:var(--tx);font:600 13px Inter;margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer ul a:hover{color:var(--or)}
+.cp{grid-column:1/-1;border-top:1px solid var(--ln);padding-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer><div class="wrap">
+  <div><a class="logo" href="#top" aria-label="Hudaif Ubaid, AI Data Analyst, home"><i>HU</i><span class="lt"><b>Hudaif Ubaid</b><small>AI DATA ANALYST</small></span></a><p>Data analyst turning raw numbers into clear decisions.</p></div>
+  <div><h4>Quick links</h4><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/hudaif-ubaid-57912a224" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/HUDAIFUBAID" target="_blank" rel="noopener">GitHub</a></li><li>hudaifubaid952@gmail.com</li></ul></div>
+  <div class="cp"><span>© 2026 Hudaif Ubaid. All rights reserved.</span><span>Built with data and lots of coffee ☕</span></div>
+</div></footer>
+
+<script>
+{
+const $=q=>document.querySelector(q),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tools=[["Power BI","#f2c811"],["Excel","#21a366"],["SQL","#4fa3ff"],["Python","#3776ab"],["Tableau","#e97627"],["Pandas","#a78bfa"],["DAX","#f2c811"],["Power Automate","#0066ff"],["Copilot","#7f5af0"],["Claude AI","#d97757"],["ChatGPT","#10a37f"],["Gemini API","#4285f4"],["Scikit-learn","#f7931e"],["LightGBM","#9be15d"],["SQL Server","#cc2927"],["Git","#f05032"]];
+const ab=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2);
+const services=[["AI-assisted analytics","Using AI tools to speed up SQL and DAX, clean data faster and turn results into clear summaries.","M23 4l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM38 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"],["Pricing & funnel analytics","Occupancy, ADR, RevPAR and lead funnels analysed to cut vacancy and lift conversion.","M6 38V22M16 38V12M26 38V26M36 38V16M4 40h38"],["Power BI dashboards","Star-schema models, DAX measures and KPI dashboards managers use weekly.","M4 6h38v28H4zM14 40h18M23 34v6M10 26l7-8 6 5 10-11"],["MIS & KPI automation","Power Query and Power Automate reports that save about 8 hours a week.","M10 4h20l8 8v30H10zM30 4v8h8M16 22h16M16 28h16M16 34h10"],["Data cleaning & ETL","Power Query and Pandas pipelines that de-duplicate, match and reconcile data.","M23 4c8 0 15 3 15 7s-7 7-15 7-15-3-15-7 7-7 15-7zM8 11v12c0 4 7 7 15 7s15-3 15-7V11M8 23v12c0 4 7 7 15 7s15-3 15-7V23"]];
+const skills=[["Power BI (DAX, Power Query, modelling)",90],["Advanced Excel (XLOOKUP, Power Pivot)",92],["SQL (joins, CTEs, window functions)",85],["Python (Pandas, NumPy, Scikit-learn)",78],["Power Automate & reporting automation",80],["AI tools & agents (Claude, Copilot, MCP)",85],["Machine learning (LightGBM, K-means)",70],["Tableau",65]];
+const P=[
+ {t:"Ask Dubai Real Estate (AI)",c:["AI & ML","Python","SQL"],d:"AI assistant that answers plain-English questions on 123,294 Dubai property sales using Gemini text-to-SQL. Scored 25/30 (83%) on a 30-question test, with a read-only safety layer.",tg:["Python","Gemini","SQLite","Streamlit"],k:"chat",u:"https://github.com/HUDAIFUBAID/ask-dubai-real-estate",live:"https://ask-dubai-real-estate.streamlit.app"},
+ {t:"UAE Bank Churn & Retention ROI",c:["AI & ML","Power BI","SQL","Python"],d:"SQL Server pipeline, LightGBM model (ROC-AUC 0.905) with SHAP, and a Power BI retention plan. Campaign B returns +AED 46K on the riskiest 20%.",tg:["SQL Server","LightGBM","SHAP","Power BI"],k:"line",u:"https://github.com/HUDAIFUBAID/uae-bank-churn-berka"},
+ {t:"Dubai Real Estate Market 2026",c:["Power BI","Python","SQL"],d:"123K Dubai home sales cleaned, queried and modelled. Sales fell 40% while price per sqft held at AED 1,639–1,822: cooling, not crashing.",tg:["Python","SQL","Power BI","DAX"],k:"area",u:"https://github.com/HUDAIFUBAID/dubai-real-estate-analysis"},
+ {t:"UAE Retail Sell-Out Analytics",c:["AI & ML","Power BI","Python"],d:"19K+ unit sales across 54 UAE stores, K-means store segments and forecasting. Flagged 1,521 units to replenish.",tg:["Power BI","Python","Pandas","DAX"],k:"bar",u:"https://github.com/HUDAIFUBAID/uae-retail-sellout-analytics"},
+ {t:"Agentic AI Workflow Automation",c:["AI & ML"],d:"Multi-step AI agent workflows using Claude, MCP connectors and browser automation across Indeed, LinkedIn and Gmail, with a prompt library, tracker and human approval before anything is sent.",tg:["Claude Agents","MCP","Prompt Engineering"],k:"chat2"},
+ {t:"B2B Sales Analytics Dashboard",c:["Power BI"],d:"Order-to-cash star schema (24 Excel tables, 14+ DAX measures). Found 91% revenue achievement and ~30% faster Air vs Sea delivery.",tg:["Power BI","DAX","Power Query"],k:"bar",u:"https://github.com/HUDAIFUBAID/b2b-sales-analytics-dashboard"},
+ {t:"Manpower Allocation KPI Dashboard",c:["Power BI"],d:"Automated an 8-section, 100-mark KPI framework with DAX scoring, bonus caps and performance bands.",tg:["Power BI","DAX","Power Query"],k:"donut",u:"https://github.com/HUDAIFUBAID/manpower-allocation-kpi-dashboard"},
+ {t:"Data Jobs Dashboard",c:["Power BI"],d:"Interactive dashboard of 2024 data job postings: salaries, locations, and drill-through by job title.",tg:["Power BI","Power Query"],k:"area",u:"https://github.com/HUDAIFUBAID/Power-BI-Dashboard",live:"https://app.powerbi.com/reportEmbed?reportId=2e1b8806-a997-417e-8fdb-5e7c166025bb"},
+ {t:"Netflix SQL Analysis",c:["SQL"],d:"Business questions on Netflix titles answered with CTEs, window functions and string parsing in PostgreSQL.",tg:["PostgreSQL","SQL"],k:"line",u:"https://github.com/HUDAIFUBAID/netflix_sql_project"}];
+
+$("#sv").innerHTML=services.map(([h,p,d])=>`<div class="sc pan rv"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><h3>${h}</h3><p>${p}</p><a href="#contact">LEARN MORE →</a></div>`).join('');
+$("#br").innerHTML=skills.map(([n,v])=>`<div><div class="t">${n}<b><span data-n="${v}">0</span>%</b></div><div class="bar"><i data-w="${v}"></i></div></div>`).join('');
+$("#tg").innerHTML=tools.map(([n,c])=>`<div class="tl pan"><i style="background:${c}">${ab(n)}</i>${n}</div>`).join('');
+
+/* project thumbnails: mini dark dashboards */
+const th=p=>{let g=`<rect width="320" height="200" fill="#0e1013"/><rect x="0" y="0" width="46" height="200" fill="#14171b"/>${[24,48,72,96].map(y=>`<rect x="15" y="${y}" width="16" height="4" rx="2" fill="#2a2f37"/>`).join('')}<rect x="60" y="14" width="80" height="6" rx="3" fill="#3a3f48"/>`;
+ g+=[0,1,2].map(i=>`<rect x="${60+i*84}" y="30" width="76" height="34" rx="5" fill="#181b20" stroke="#24282f"/><rect x="${68+i*84}" y="38" width="30" height="4" rx="2" fill="#4a505a"/><rect x="${68+i*84}" y="48" width="${20+i*8}" height="8" rx="2" fill="${i==0?'#ff7a1a':'#e9eaec'}"/>`).join('');
+ g+=`<rect x="60" y="74" width="244" height="112" rx="6" fill="#14171b" stroke="#24282f"/>`;
+ const v=[30,45,38,60,52,72,66,84,78,92];
+ if(p.k=="bar")g+=v.map((x,i)=>`<rect x="${74+i*22}" y="${176-x}" width="12" height="${x}" rx="2" fill="#ff7a1a" opacity="${.35+i*.065}"/>`).join('');
+ if(p.k=="line"||p.k=="area"){const pts=v.map((x,i)=>`${74+i*24},${176-(p.k=="line"?100-x:x)}`).join(' ');g+=(p.k=="area"?`<polygon points="74,178 ${pts} ${74+9*24},178" fill="#ff7a1a" opacity=".18"/>`:'')+`<polyline points="${pts}" fill="none" stroke="#ff7a1a" stroke-width="2.5"/><polyline points="${v.map((x,i)=>`${74+i*24},${170-x*.6}`).join(' ')}" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 4"/>`}
+ if(p.k=="chat")g+=`<rect x="140" y="86" width="150" height="22" rx="11" fill="#ff7a1a"/><text x="152" y="101" font-family="Inter" font-size="9" fill="#111">Which 5 areas sold the most?</text><rect x="72" y="116" width="170" height="20" rx="10" fill="#22262d"/><text x="84" y="130" font-family="monospace" font-size="8" fill="#ffb067">SELECT area, COUNT(*) …</text>${[60,46,38,30,24].map((w,i)=>`<rect x="72" y="${144+i*8}" width="${w*2}" height="5" rx="2" fill="#ff7a1a" opacity="${1-i*.15}"/>`).join('')}<circle cx="290" cy="168" r="8" fill="#2ecc71" opacity=".9"/><path d="M286 168l3 3 5-6" stroke="#111" stroke-width="2" fill="none"/>`;
+ if(p.k=="chat2")g+=["Research","Tailor docs","Approve ✓"].map((t,i)=>`<rect x="${78+i*72}" y="104" width="62" height="40" rx="8" fill="${i==2?'#ff7a1a':'#22262d'}" stroke="#ff7a1a" stroke-opacity=".5"/><text x="${109+i*72}" y="128" text-anchor="middle" font-family="Inter" font-size="7.5" fill="${i==2?'#111':'#e9eaec'}">${t}</text>${i<2?`<path d="M${141+i*72} 124h8" stroke="#ff7a1a" stroke-width="2"/>`:''}`).join('')+`<text x="190" y="170" text-anchor="middle" font-family="monospace" font-size="8" fill="#9095a0">MCP · Indeed · LinkedIn · Gmail</text>`;
+ if(p.k=="donut")g+=`<circle cx="130" cy="130" r="38" fill="none" stroke="#24282f" stroke-width="14"/><circle cx="130" cy="130" r="38" fill="none" stroke="#ff7a1a" stroke-width="14" stroke-dasharray="160 240" transform="rotate(-90 130 130)"/><text x="130" y="136" text-anchor="middle" font-family="Sora" font-weight="700" font-size="16" fill="#e9eaec">67%</text>${[0,1,2,3].map(i=>`<rect x="196" y="${96+i*18}" width="${90-i*16}" height="8" rx="4" fill="${i?'#3a3f48':'#ff7a1a'}"/>`).join('')}`;
+ return `<svg viewBox="0 0 320 200" aria-hidden="true">${g}</svg>`};
+const cats=["All","AI & ML","Power BI","Python","SQL"];let cur="All";
+const rp=()=>{$("#ft").innerHTML=cats.map(c=>`<button type="button" class="${c==cur?'on':''}">${c}</button>`).join('');
+ $("#pg").innerHTML=P.filter(p=>cur=="All"||p.c.includes(cur)).map((p,i)=>`<article class="pc pan" style="animation-delay:${i*80}ms"><div class="th">${th(p)}</div><div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.tg.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="pl">${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener">GitHub ↗</a>`:`<span class="pv">Private workflow</span>`}${p.live?`<a class="lv" href="${esc(p.live)}" target="_blank" rel="noopener"><i></i>Live ${p.k=="chat"?"app":"dashboard"} ↗</a>`:''}</div></div></article>`).join('')};
+rp();$("#ft").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.textContent;rp()}});
+
+/* orbit chips */
+const orb=$("#orb"),chipD=[["SQL","#4fa3ff",8,62],["Power BI","#f2c811",62,6],["Python","#3776ab",66,74],["Excel","#21a366",-2,22],["Tableau","#e97627",46,90]];
+orb.insertAdjacentHTML("beforeend",chipD.map(([n,c,x,y],i)=>`<div class="chip" style="left:${x}%;top:${y}%;animation-delay:${i*.7}s"><i style="background:${c}">${ab(n)}</i>${n}</div>`).join(''));
+
+/* core chart */
+const cd=$("#cd"),vv=[40,62,50,78,70,96,88,120];
+cd.innerHTML=`<circle cx="100" cy="100" r="96" fill="none" stroke="#24282f"/>`+[60,90,120,150].map(y=>`<line x1="34" x2="166" y1="${y}" y2="${y}" stroke="#1e2228"/>`).join('')+vv.map((h,i)=>`<rect x="${38+i*16}" y="${150-h*.75}" width="9" height="${h*.75}" rx="2" fill="#ff7a1a" opacity="${.3+i*.09}" style="transform-origin:0 150px;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) ${.3+i*.08}s" class="cb"/>`).join('')+`<polyline id="cl" points="${vv.map((h,i)=>`${42+i*16},${140-h*.75}`).join(' ')}" fill="none" stroke="#ffb067" stroke-width="2.2" stroke-linecap="round"/><text x="100" y="172" text-anchor="middle" font-family="Inter" font-size="9" fill="#9095a0" letter-spacing="2">KPI GROWTH</text>`;
+const cl=cd.querySelector("#cl"),CL=cl.getTotalLength();cl.style.strokeDasharray=CL;cl.style.strokeDashoffset=reduce?0:CL;
+setTimeout(()=>{cd.querySelectorAll(".cb").forEach(r=>r.style.transform="scaleY(1)");cl.style.transition="stroke-dashoffset 1.8s ease .6s";cl.style.strokeDashoffset=0},300);
+
+/* typed role */
+const roles=["AI & Data Analyst","Text-to-SQL Builder","AI Agent Workflows","Power BI Developer","CRM & Campaign Analyst","MIS Reporting Specialist"];let ri=0,ci=roles[0].length,del=true;const ty=$("#ty");
+const type=()=>{const w=roles[ri];ci+=del?-1:1;ty.textContent=w.slice(0,ci)||"​";let d=del?40:85;if(!del&&ci==w.length){del=true;d=1700}else if(del&&ci==0){del=false;ri=(ri+1)%roles.length;d=300}setTimeout(type,d)};
+if(!reduce)setTimeout(type,2200);
+
+/* reveal, counters, bars */
+const count=el=>{const n=+el.dataset.n;if(reduce){el.textContent=n;return}let t0;const f=t=>{t0??=t;const k=Math.min((t-t0)/1500,1);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");t.querySelectorAll("[data-n]").forEach(count);t.querySelectorAll("[data-w]").forEach(b=>b.style.width=b.dataset.w+"%");io.unobserve(t)}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* spotlight on service cards */
+$("#sv").addEventListener("mousemove",e=>{const c=e.target.closest(".sc");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")});
+
+/* active nav link */
+const links=[...document.querySelectorAll("#nl a")];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["top","about","services","ai","skills","experience","projects","contact"].forEach(id=>so.observe(document.getElementById(id)));
+
+/* dot globe */
+const gc=$("#gl"),g2=gc.getContext("2d");let GW=0,pts=[],rot=0;
+for(let i=0;i<520;i++){const y=1-2*(i+.5)/520,r=Math.sqrt(1-y*y),t=i*2.39996;pts.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+const dLat=25.2*Math.PI/180,dLon=55.3*Math.PI/180;
+const gsz=()=>{const d=devicePixelRatio||1;GW=gc.clientWidth;gc.width=GW*d;gc.height=GW*d;g2.setTransform(d,0,0,d,0,0)};
+const gro=new ResizeObserver(gsz);gro.observe(gc);
+const gf=()=>{const R=GW*.42,cx=GW/2;g2.clearRect(0,0,GW,GW);const cr=Math.cos(rot),sr=Math.sin(rot);
+ for(const[x,y,z]of pts){const X=x*cr-z*sr,Z=x*sr+z*cr;if(Z<-.1)continue;g2.globalAlpha=.15+.55*Math.max(Z,0);g2.fillStyle="#9095a0";g2.beginPath();g2.arc(cx+X*R,cx-y*R,1.3,0,7);g2.fill()}
+ const dx=Math.cos(dLat)*Math.cos(dLon),dy=Math.sin(dLat),dz=Math.cos(dLat)*Math.sin(dLon),DX=dx*cr-dz*sr,DZ=dx*sr+dz*cr;
+ if(DZ>0){const px=cx+DX*R,py=cx-dy*R,pl=(Date.now()/600)%1;g2.globalAlpha=1;g2.fillStyle="#ff7a1a";g2.beginPath();g2.arc(px,py,4,0,7);g2.fill();g2.globalAlpha=1-pl;g2.strokeStyle="#ff7a1a";g2.beginPath();g2.arc(px,py,4+pl*14,0,7);g2.stroke();g2.globalAlpha=1;g2.font="600 11px Inter";g2.fillStyle="#e9eaec";g2.fillText("Dubai",px+9,py-6)}
+ rot+=.004;if(!reduce)requestAnimationFrame(gf)};
+if(reduce)rot=-dLon+Math.PI/2;requestAnimationFrame(gf);
+
+/* AI terminal */
+const lines=["<b>›</b> Question: \"Which 5 areas had the most sales?\"","<b>›</b> Gemini SQL: SELECT area, COUNT(*) … GROUP BY area ORDER BY … LIMIT 5","<b>›</b> Safety check: single SELECT, read-only ✓","<b>›</b> Answer: Madinat Al Mataar (12,875), Jumeirah Village Circle (8,907) …"];
+const tm=$("#tm");let li=0,chI=0;const plain=l=>l.replace(/<\/?b>/g,"");
+const tt=()=>{const done=lines.slice(0,li).join("<br>");const cur=plain(lines[li]||"");tm.innerHTML=done+(li?"<br>":"")+esc(cur.slice(0,chI));if(li>=lines.length){setTimeout(()=>{li=0;chI=0;tt()},3500);return}chI++;if(chI>cur.length){li++;chI=0;setTimeout(tt,600)}else setTimeout(tt,28)};
+if(reduce)tm.innerHTML=lines.join("<br>");else{const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tt();tio.disconnect()}});tio.observe(tm)}
+
+/* clock + form */
+const tick=()=>{$("#clk").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Dubai",hour:"2-digit",minute:"2-digit"})+" GST"};tick();setInterval(tick,30000);
+$("#fm").addEventListener("submit",e=>{e.preventDefault();$("#ok").textContent="Thanks! Please send your message to hudaifubaid952@gmail.com and I'll reply within 24 hours.";});
+}
+</script>
+</body>
+</html>
